@@ -127,12 +127,14 @@ jobs:
               *dht*) install_named "DHT sensor library"; install_named "Adafruit Unified Sensor" ;;
               *esp8266audio*|*audiogenerator*) install_named "ESP8266Audio" ;;
               *audio*|*esp32-audio*) install_esp32_audio_i2s ;;
-              *geolinker*) install_named "GeoLinker"; install_named "ArduinoJson" ;;
+              # Tutorial/ESP weather sketches use DynamicJsonDocument (ArduinoJson 6.x API).
+              *geolinker*) install_named "GeoLinker"; install_named "ArduinoJson@6.21.5" ;;
               *adafruit_gfx*) install_named "Adafruit GFX Library"; install_named "Adafruit BusIO" ;;
               *adafruit_ssd1306*) install_named "Adafruit SSD1306" ;;
-              *arduinojson*) install_named "ArduinoJson" ;;
+              *arduinojson@*) install_named "$1" ;;
+              *arduinojson*) install_named "ArduinoJson@6.21.5" ;;
               *ntpclient*) install_named "NTPClient" ;;
-              *universaltelegrambot*) install_named "Universal Telegram Bot Library"; install_named "ArduinoJson" ;;
+              *universaltelegrambot*) install_named "Universal Telegram Bot Library"; install_named "ArduinoJson@6.21.5" ;;
               *blynk*) install_named "Blynk" ;;
               *sinric*) install_named "SinricPro" ;;
               *esp_mail*) install_named "ESP Mail Client" ;;
