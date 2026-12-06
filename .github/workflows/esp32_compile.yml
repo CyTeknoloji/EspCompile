@@ -175,6 +175,8 @@ jobs:
             install_esp32_audio_i2s || true
           fi
 
+                    ${CLI:-./bin/arduino-cli} lib update-index || true
+
           echo "Uygulamadan gelen kutuphane listesi: [${LIBS:-bos}]"
 
           if [ -n "${LIBS:-}" ]; then
